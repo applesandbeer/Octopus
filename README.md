@@ -1,5 +1,7 @@
 # Puzzle Practice
 
+> **New Claude or helper picking this up?** Start with [START_HERE_PROMPT.md](START_HERE_PROMPT.md), [CLAUDE.md](CLAUDE.md) and [HANDOFF.md](HANDOFF.md).
+>
 > **Also in this repo:**
 > - [Octo's ABCs](letters/), a letters and letter-sounds game for pre-K: https://applesandbeer.github.io/Octopus/letters/
 > - [Octo's Times Tables](times/), a multiplication game for 1st grade: https://applesandbeer.github.io/Octopus/times/
