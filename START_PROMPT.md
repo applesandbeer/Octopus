@@ -30,7 +30,7 @@ I'm continuing a project built with another Claude account: learning games for m
 
 ## Example follow-up requests
 - "In Puzzle Practice, add a 'test-style' score that stops counting after 4 wrong answers in a row, like the real test."
-- "In Puzzle Practice, add a 'touch the 7' number game to Touch Practice.
+- "In Puzzle Practice, add a 'touch the 7' number game to Touch Practice."
 - "In Octo's ABCs, add a game where she builds her name from letter tiles."
 - "Turtle Times is too hard on the boss stage. Make round 1 easier."
 - "Make a new game in a `numbers/` folder for counting to 20, built the same way as the others."
