@@ -1,0 +1,14 @@
+{
+  "name": "octopus-tools",
+  "private": true,
+  "description": "Checks for the Octopus kids' apps. Not needed to run the apps.",
+  "scripts": {
+    "check": "node check-es5.js",
+    "smoke": "node smoke-test.js",
+    "test": "node check-es5.js && node smoke-test.js"
+  },
+  "devDependencies": {
+    "acorn": "^8.11.0",
+    "playwright-core": "^1.48.0"
+  }
+}
