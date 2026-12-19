@@ -1,3 +1,5 @@
+> **Moving to a new Claude account?** See [HANDOFF.md](HANDOFF.md) and [START_PROMPT.md](START_PROMPT.md).
+
 # Puzzle Practice
 
 > **Also in this repo:**
