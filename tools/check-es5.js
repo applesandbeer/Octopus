@@ -1,8 +1,12 @@
-// Checks that every app's inline JavaScript is plain ES5, so it runs on older iPads (old Safari).
-// Usage: cd tools && npm install && node check-es5.js
+// Checks that every game's inline JavaScript is plain ES5, so it runs on older iPads (old Safari).
+// Usage (from the repo root): npm install --prefix tools && node tools/check-es5.js
 var fs = require('fs');
 var path = require('path');
-var acorn = require('acorn');
+var acorn;
+try { acorn = require('acorn'); } catch (e) {
+  console.log('The syntax checker needs acorn. Run: npm install --prefix tools');
+  process.exit(2);
+}
 
 var ROOT = path.join(__dirname, '..');
 var APPS = ['index.html', 'letters/index.html', 'times/index.html', 'turtles/index.html'];

@@ -1,3 +1,5 @@
+> **Moving to a new Claude account?** See [HANDOFF.md](HANDOFF.md) and [START_PROMPT.md](START_PROMPT.md). Claude's project guide is [CLAUDE.md](CLAUDE.md), and the Puzzle Practice notes are in [docs/puzzle-practice.md](docs/puzzle-practice.md).
+
 # Puzzle Practice
 
 > **Also in this repo:**
@@ -73,7 +75,3 @@ Tips:
 - Everything is in `index.html`: plain HTML, CSS and older-style (ES5) JavaScript, so it also runs on older iPads. There are no outside downloads.
 - The pictures are built-in emoji and drawn shapes.
 - These are practice questions in the style of the test, not real test questions.
-
-## Working on this with Claude
-
-Start a new session with `docs/START_PROMPT.md`. Claude reads `CLAUDE.md` (working rules) and `docs/HANDOFF.md` (history, research, open ideas). Checks live in `tools/`.

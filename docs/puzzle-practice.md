@@ -1,41 +1,22 @@
-# Handoff: Octopus kids' apps
+# Puzzle Practice: research, decisions and code map
 
-Everything a new Claude instance (or person) needs to pick up this project. Start with `CLAUDE.md` for the working rules. This file is the history and the reasons behind them.
+The deep-dive notes for Puzzle Practice (`index.html` at the repo root). For the whole repo (all four games, the account move, publishing) see `HANDOFF.md` and `CLAUDE.md` at the root.
 
-## 1. Quick start
-1. Repo: **https://github.com/applesandbeer/Octopus**, branch **`claude/ipad-practice-app-brainstorm-posyda`**. That's the default branch, and GitHub Pages serves it. The repo is public. Another branch, `claude/kind-hopper-mi1tgj`, pointed at the same commit when this was written.
-2. Live site: https://applesandbeer.github.io/Octopus/ (Puzzle Practice), plus `/letters/`, `/times/` and `/turtles/`.
-3. Check your work: `cd tools && npm install && node check-es5.js && node smoke-test.js`.
-4. To ship, commit and push to that branch. Pages updates in 1–2 minutes. The user then closes and reopens the app on the iPad.
-
-## 2. Who it's for
+## 1. Who it's for
 - **The user** is a parent in Houston, TX. They're not a programmer and mostly use Claude from their phone. They want short, plain answers, and a plan before big changes.
 - **Their daughter**, 4, is preparing for **Houston ISD's Gifted & Talented testing for entering kindergarten** (Vanguard). She's new to touchscreens and only beginning to read numbers. Puzzle Practice and Octo's ABCs are for her.
-- **A 1st grader ("he")** uses the two multiplication games.
+- **Her brother, in 1st grade,** uses the two multiplication games.
 - **Devices:** an older iPad (model and iOS version unknown, so the code targets old Safari) and the parent's phone.
+- **The original HISD slide screenshots aren't in the repo.** They were uploaded in an earlier chat. Section 2.3 describes the examples exactly, and `EXAMPLES` in `index.html` rebuilds them.
 
-## 3. Repo layout
-```
-index.html, apple-touch-icon.png   Puzzle Practice (the app this file covers in depth)
-letters/                           Octo's ABCs: index.html, icon.png, README.md
-times/                             Octo's Times Tables
-turtles/                           Turtle Times (canvas arcade game)
-tools/                             check-es5.js, smoke-test.js (npm install first)
-docs/HANDOFF.md, docs/START_PROMPT.md
-CLAUDE.md                          working rules for Claude
-README.md                          user-facing guide to Puzzle Practice, linking the other apps
-.nojekyll                          tells GitHub Pages to serve files as-is
-```
-Every app is a single self-contained HTML file in plain ES5 (see `CLAUDE.md`). Settings and results live in the device's `localStorage`.
-
-## 4. Puzzle Practice (`index.html`)
+## 2. The app
 
 ### Purpose
 Get a 4-year-old comfortable with the **touchscreen mechanics** and the **format of the real test**, as realistically as possible. Questions are generated fresh each time, so they can't be memorized.
 
 ### The real test (research done in October 2026)
 - **HISD** uses the **Naglieri General Ability Tests (NGAT)** from MHS for G/T identification in PK4 through 8th grade, and the CogAT for 9–12. The first version of this app wrongly assumed the CogAT; that was corrected.
-- An **HISD parent presentation slide** ("What Tests Do Students Take? → Abilities: Verbal, Nonverbal, Quantitative") showed one example per test. Those examples are rebuilt exactly in the app (section 4.3). The slide's descriptions:
+- An **HISD parent presentation slide** ("What Tests Do Students Take? → Abilities: Verbal, Nonverbal, Quantitative") showed one example per test. Those examples are rebuilt exactly in the app (section 2.3). The slide's descriptions:
   - **Verbal:** "uses pictures that represent verbal concepts. The student needs to figure out what verbal concept is shared by five of the pictures to select which picture does not represent the concept."
   - **Nonverbal:** "uses questions that are presented using shapes and diagrams. The student needs to find the relationships among shapes, their color and other features to figure out which answer completes the pattern."
   - **Quantitative:** "uses numbers and shapes that are arranged in a pattern. The student needs to identify patterns and sequences of basic math concepts."
@@ -63,7 +44,7 @@ Get a 4-year-old comfortable with the **touchscreen mechanics** and the **format
   - HISD scores children on its own "identification matrix." The 2025–26 entering-kindergarten qualifying score was 12, and current cutoffs weren't found.
   - G/T office: GiftedandTalented@houstonisd.org.
 
-### 4.1 What the child sees
+### 2.1 What the child sees
 - **Home:** Touch Practice; Verbal, Nonverbal and Quantitative cards; All three parts; Grown-ups (press and hold).
 - **Touch Practice** (talks): tap stars, use the next and back arrows, change an answer. It's not scored.
 - **Each test part:**
@@ -76,7 +57,7 @@ Get a 4-year-old comfortable with the **touchscreen mechanics** and the **format
   - **Results:** each test's score per part. Tap a test for a green/red/gray square per question; tap a square to see the question with her answer (blue), the correct answer (green), an explanation and the time spent.
   - Results are saved per device (last 20 tests).
 
-### 4.2 Question types (kindergarten level)
+### 2.2 Question types (kindergarten level)
 - **Verbal:** six pictures; tap the one that doesn't belong. Ideas include groups (fruit, animals, vehicles, clothes, buildings, birds, bugs, flowers, treats, body), where things live, what things do (fly, give light, make music, draw or write) and how things look (red, yellow, round, cold). Pictures are emoji (Unicode 7 or earlier), plus SVG clip art for the slide example.
 - **Nonverbal:**
   - **Missing-piece patterns** (`pcTry`).
@@ -96,7 +77,7 @@ Get a 4-year-old comfortable with the **touchscreen mechanics** and the **format
   - Counting by 2s (1st-grade skill in Texas standards).
   - A Verbal "tools" group (unfamiliar items).
 
-### 4.3 The slide's examples (in `EXAMPLES`)
+### 2.3 The slide's examples (in `EXAMPLES`)
 The original screenshots aren't in the repo; they were in an earlier session's container. Ask the user if you need them.
 - **Verbal:** 1 banana, 2 pear, 3 orange, 4 **chair**, 5 peach, 6 apple. Answer: **4**.
 - **Nonverbal:** each tile is a square, half white and half colored, with a trapezoid inside the colored half; the trapezoid's wide side faces the outer edge.
@@ -106,14 +87,14 @@ The original screenshots aren't in the repo; they were in an earlier session's c
   - Wrong choices: 2 = yellow half on the right; 3 = teal half on top; 4 = a copy of the first tile; 5 = teal half on the right with a rounded yellow shape.
 - **Quantitative:** 6 7 8 9 ? with choices A 12, B 10, C 13, D 9, E 11. Answer: **B**.
 
-### 4.4 Look and layout
+### 2.4 Look and layout
 The layout was measured pixel by pixel from the slide's screenshots and scaled to a 980-px-wide frame (`LAYOUT`, `panel`, `renderItem`):
 - **Frame:** colored border (Verbal `#305cc7`, Nonverbal `#8d4b88`, Quantitative `#4fa45f`), a thin white gap, then a gray panel (`#ebebeb`).
 - **Tiles:** white with gray borders, with small gray 1–6 labels under the Verbal tiles and bold 1–5 / A–E labels under the answer boxes.
 - **Number strip:** wide and short, with thin dividers; the "?" box in grids has a dashed border.
 - **Arrows:** small gray block arrows (`#939394`) in the bottom corners, with a larger invisible touch area.
 
-### 4.5 Code map (`index.html`)
+### 2.5 Code map (`index.html`)
 - **Settings and voice:** `settings` (localStorage `pp.settings2`), `say()` / `SPEECH_RATE`, `LIMIT_MS`.
 - **Question generators:**
   - Verbal: `VCATS`, `vGenerate`.
@@ -125,7 +106,7 @@ The layout was measured pixel by pixel from the slide's screenshots and scaled t
 - **Results:** `saveSession` (localStorage `pp.sessions2`).
 - **Test hooks:** `window.__pp` (`genItems`, `genItem`, `examples`, `preview(item)`, `settings`, `setLimit(ms)`, `current`).
 
-### 4.6 Decisions made with the user (keep these)
+### 2.6 Decisions made with the user (keep these)
 1. Realism first: "I want it just like the test."
 2. No right/wrong feedback on scored questions.
 3. No voice in the test parts. Read-aloud is off by default; Touch Practice talks.
@@ -134,24 +115,13 @@ The layout was measured pixel by pixel from the slide's screenshots and scaled t
 6. Kindergarten level only; nothing from other grades without a good reason. 3×3 grids are the agreed exception.
 7. Match the slide's look exactly.
 
-### 4.7 Open ideas (offered, not done)
+### 2.7 Open ideas (offered, not done)
 - **A "test-style" score in Grown-ups results** that stops counting after 4 wrong answers in a row, like the real scoring. Offered; the user hadn't answered yet.
 - **A "touch the 7" number-recognition warm-up** in Touch Practice. Offered.
 - **Clip art for all generated Verbal pictures.** They're emoji now; only the slide example uses clip art.
 - **Parent tips** from the research: pick the simplest, most obvious answer; always pick something (no penalty for guessing); don't skip several questions in a row, because of the discontinue rule.
 
-## 5. The other apps
-These were built in later sessions (Oct 25–27, 2026). Their `README.md` files describe the features and teaching approach; I don't have the design conversations behind them.
-- **Octo's ABCs (`letters/`):** letter names and sounds for pre-K, starting with s a t p i n and her name's letters. Six games: ABC Book, Picture Match, Balloon Pop, Feed Munch, Magic Paint, Rhyme Time. Grown-ups can record their own letter sounds.
-- **Octo's Times Tables (`times/`):** for a 1st grader. Four games in order: Snack Plates (equal groups), Garden Rows (arrays), Frog Hops (skip counting), Times Facts. No timer.
-- **Turtle Times (`turtles/`):** a canvas arcade game (pixel art, chiptune music) with five stages plus a bonus, bosses, heroes and high scores. Same teaching ideas as Times Tables.
-
-## 6. Environment notes
-- To push, a Claude Code session needs GitHub access to `applesandbeer/Octopus`: connect the GitHub account that owns the repo, and install the Claude GitHub App on the repo.
-- Claude Code cloud containers come with Chromium for Playwright. `tools/smoke-test.js` finds it, or set `CHROMIUM_PATH`.
-- A new Claude session may not be able to fetch HISD or MHS pages directly; web search worked.
-
-## 7. Sources
+## 3. Sources
 - HISD Testing & Identification: https://www.houstonisd.org/schools-academics/academics/gifted-talented/testing-identification
 - MHS Naglieri General Ability Tests: https://mhs.com/naglieri-general-ability-tests/
 - MHS help, administering the test: https://help.mhs.com/mgi/administer-the-test/
